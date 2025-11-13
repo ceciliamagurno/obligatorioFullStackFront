@@ -1,0 +1,43 @@
+.usage-stats-container {
+  background-color: #1e1e1e; /* Fondo oscuro para el contenedor */
+  border: 1px solid #333; /* Borde sutil */
+  border-radius: 8px; /* Bordes redondeados */
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra para profundidad */
+  color: #ffffff; /* Color de texto principal */
+}
+
+.usage-stats-container h4 {
+  margin-bottom: 1.5rem;
+  color: #ffffff;
+  border-bottom: 1px solid #444;
+  padding-bottom: 0.5rem;
+}
+
+.usage-stat {
+  margin-bottom: 1.5rem;
+}
+
+.usage-stat p {
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.progress {
+  height: 20px;
+  margin-bottom: 0.5rem;
+  background-color: #2c2c2c; /* Fondo de la barra de progreso */
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.progress-bar {
+  background-color: #007bff; /* Color de la barra de progreso */
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+}
+  

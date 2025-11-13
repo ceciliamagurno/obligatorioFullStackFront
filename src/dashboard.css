@@ -1,0 +1,358 @@
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  /* Fondo negro uniforme con gradiente sutil para evitar cortes abruptos */
+  background: linear-gradient(180deg, #000 0%, var(--bg, #0f1724) 100%);
+  color: #e6eef8;
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  line-height: 1.5;
+  /* Asegurar que no haya scroll horizontal innecesario */
+  overflow-x: hidden;
+}
+
+:root {
+  --bg: #0f1724; /* fondo oscuro suave */
+  --card: #0f1728; /* tarjetas */
+  --muted: #98a0b3; /* texto secundario */
+  --accent: #7c5cff; /* morado/acento */
+  --accent-2: #00c2a8; /* verde de acento secundario */
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+  --surface-shadow: 0 6px 18px rgba(2,6,23,0.6);
+  --radius: 12px;
+  --gap: 1rem;
+  --max-width: 1200px;
+}
+
+.dashboard-container {
+  max-width: var(--max-width);
+  margin: 1.5rem auto;
+  padding: 1.25rem;
+  /* Gradiente más sutil y consistente para evitar contrastes */
+  background: linear-gradient(180deg, var(--glass, rgba(255,255,255,0.04)) 0%, var(--glass-2, rgba(255,255,255,0.02)) 100%);
+  border-radius: calc(var(--radius) + 4px);
+  /* Asegurar que cubra bien el fondo */
+  min-height: calc(100vh - 3rem); /* Opcional: para ocupar casi toda la altura si es necesario */
+  box-shadow: var(--surface-shadow);
+}
+
+.dashboard-container h2 {
+  margin: 0 0 0.5rem 0;
+  font-weight: 700;
+  font-size: 1.6rem;
+  color: #e6eef8; /* Usar color directo para consistencia */
+  letter-spacing: -0.2px;
+}
+
+.dashboard-container h3 {
+  margin: 0 0 0.75rem 0;
+  color: #e6eef8;
+  font-size: 1.05rem;
+  font-weight: 600;
+}
+
+/* Layout general: charts en una fila y sección de libros debajo */
+.charts-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap);
+  margin-bottom: 1.25rem;
+}
+
+.chart-card {
+  background: linear-gradient(180deg, var(--glass) 0%, var(--glass-2) 100%);
+  border-radius: var(--radius);
+  padding: 0.75rem;
+  box-shadow: var(--surface-shadow);
+  min-height: 220px;
+  display: flex;
+  flex-direction: column;
+  /* Transición suave para hover */
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.chart-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px rgba(2,6,23,0.7);
+}
+
+/* Books section */
+.books-section {
+  /* Gradiente más uniforme para evitar "mitades" */
+  background: linear-gradient(180deg, var(--glass-2) 0%, rgba(255,255,255,0.005) 100%);
+  border-radius: var(--radius);
+  padding: 1rem;
+  box-shadow: 0 6px 22px rgba(2,6,23,0.55);
+}
+
+.filtro-fechas {
+  display: flex;
+  gap: 0.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+
+.filtro-fechas label {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.filtro-fechas input[type="date"] {
+  background: var(--glass-2);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #e6eef8;
+  padding: 0.4rem 0.5rem;
+  border-radius: 8px;
+  transition: border-color 160ms ease;
+}
+
+.filtro-fechas input[type="date"]:focus {
+  border-color: var(--accent);
+}
+
+.filtro-fechas button {
+  margin-left: 0.25rem;
+  padding: 0.45rem 0.8rem;
+  border-radius: 8px;
+  border: none;
+  background: var(--glass-2);
+  color: var(--muted);
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.filtro-fechas button:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  background: var(--accent);
+}
+
+/* Tabla moderna */
+.books-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  color: #e6eef8;
+}
+
+.books-table thead th {
+  text-align: left;
+  padding: 0.9rem 0.7rem;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: 0.9rem;
+  border-bottom: 1px solid rgba(255,255,255,0.04);
+}
+
+.books-table tbody tr {
+  background: var(--glass-2);
+  transition: background 160ms ease;
+}
+
+.books-table tbody tr:nth-child(even) {
+  background: var(--glass);
+}
+
+.books-table tbody tr:hover {
+  background: rgba(255,255,255,0.05);
+}
+
+.books-table td {
+  padding: 0.8rem 0.7rem;
+  border-bottom: 1px solid rgba(255,255,255,0.03);
+}
+
+/* Botones de acción dentro de la tabla */
+.books-table td button {
+  background: var(--glass-2);
+  border: 1px solid rgba(255,255,255,0.06);
+  color: #e9f0ff;
+  padding: 0.35rem 0.6rem;
+  border-radius: 8px;
+  margin-right: 0.4rem;
+  cursor: pointer;
+  transition: all 160ms ease;
+}
+
+.books-table td button:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: translateY(-2px);
+}
+
+/* Botón primario para agregar libro */
+.dashboard-container > button,
+.dashboard-container .primary-btn {
+  background: linear-gradient(90deg, var(--accent), #5da3ff);
+  color: white;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(124,92,255,0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.dashboard-container > button:hover,
+.dashboard-container .primary-btn:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(124,92,255,0.2);
+}
+
+.error {
+  color: #ff6b6b;
+  font-weight: 600;
+}
+
+/* Link de cerrar sesión discreto */
+.dashboard-container a {
+  display: inline-block;
+  margin-top: 0.9rem;
+  color: var(--muted);
+  text-decoration: none;
+  transition: color 160ms ease;
+}
+
+.dashboard-container a:hover {
+  color: #fff;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .charts-row {
+    grid-template-columns: 1fr;
+  }
+  .chart-card {
+    min-height: 180px;
+  }
+  .books-table thead {
+    display: none;
+  }
+  .books-table tbody td {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .books-table tbody tr {
+    display: block;
+    margin-bottom: 0.6rem;
+    padding: 0.6rem;
+    background: var(--glass-2);
+    border-radius: 8px;
+  }
+  /* Asegurar fondo en móvil */
+  body {
+    background: var(--bg);
+  }
+}
+
+/* Pequeños detalles visuales */
+.charts-row > *:first-child {
+  border-radius: var(--radius);
+}
+
+.charts-row > *:last-child {
+  border-radius: var(--radius);
+}
+
+/* Proveer clase 'chart-wrapper' para los componentes de chart si la usan */
+.chart-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Accesibilidad: foco visible */
+button:focus, a:focus, input:focus {
+  outline: 3px solid rgba(124,92,255,0.12);
+  outline-offset: 2px;
+}
+
+/* Contenedor usado por los componentes de gráfico */
+.chart-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Estilo para mensajes de estado vacío (no hay datos) */
+.empty-state {
+  text-align: center;
+  color: var(--muted);
+  background: rgba(255,255,255,0.02);
+  border: 1px solid rgba(255,255,255,0.04);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  margin: 0.5rem 0;
+  font-size: 0.99rem;
+  line-height: 1.5;
+  max-width: 420px;
+  width: 100%;
+}
+
+/* Variante más destacada dentro de la sección de libros */
+.books-section .empty-state {
+  background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  font-size: 1rem;
+  color: #cfd8e6;
+}
+
+/* Header del dashboard: contiene el título y el logout en la esquina */
+.dashboard-header {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-right: 3.5rem; /* espacio para el botón de logout */
+  margin-bottom: 0.75rem;
+}
+
+.dashboard-header h2 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+/* Enlace/ botón de cerrar sesión posicionado */
+.logout-link {
+  position: absolute;
+  right: 1.25rem;
+  top: 0.25rem; /* más arriba que el título */
+  background: transparent;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 0;
+  border: none;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: color 120ms ease;
+}
+
+.logout-link:hover {
+  color: #fff;
+  text-decoration: underline;
+}
+
+/* En móviles, situar el logout de forma natural (no absolute) */
+@media (max-width: 600px) {
+  .dashboard-header {
+    padding-right: 0.5rem;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+  }
+  .logout-link {
+    position: static;
+    right: auto;
+    top: auto;
+    text-decoration: none;
+    padding: 0;
+  }
+}

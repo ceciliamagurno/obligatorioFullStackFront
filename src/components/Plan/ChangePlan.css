@@ -1,0 +1,30 @@
+.change-plan-container {
+  background-color: #1e1e1e; /* Fondo oscuro para el contenedor */
+  border: 1px solid #333; /* Borde sutil */
+  border-radius: 8px; /* Bordes redondeados */
+  padding: 1.5rem;
+  margin-top: 1rem;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3); /* Sombra para profundidad */
+  color: #ffffff; /* Color de texto principal */
+}
+  .change-plan-container h4 {
+    color: #007bff;
+    margin-bottom: 1rem;
+  }
+  
+  .change-plan-container p {
+    margin-bottom: 1.5rem;
+  }
+  
+  .change-plan-container .btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    font-size: 1.1rem;
+    padding: 0.5rem 1.5rem;
+  }
+  
+  .change-plan-container .btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+  }
+  

@@ -1,0 +1,128 @@
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: #000; /* Fondo negro sólido, sin transparencias */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  transition: opacity 200ms ease;
+}
+
+/* Modal content */
+.modal-content {
+  background-color: #1a1d23; /* Fondo sólido y opaco */
+  color: #e6eef8;
+  padding: 2rem;
+  border-radius: var(--radius, 12px);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  width: 90%;
+  max-width: 500px;
+  position: relative;
+  animation: modalFadeIn 200ms ease-out;
+}
+
+@keyframes modalFadeIn {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+/* Close button */
+.close-button {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: none;
+  border: none;
+  font-size: 1.5rem;
+  cursor: pointer;
+  color: #e6eef8;
+  transition: color 160ms ease, transform 160ms ease;
+}
+
+.close-button:hover {
+  color: var(--accent, #7c5cff);
+  transform: scale(1.1);
+}
+
+.close-button:focus {
+  outline: 3px solid rgba(124,92,255,0.12);
+  outline-offset: 2px;
+}
+
+/* Form groups */
+.form-group {
+  margin-bottom: 1rem;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: #e6eef8;
+  font-weight: 600;
+}
+
+.form-group input {
+  width: 100%;
+  padding: 0.5em;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background-color: #0f1724;
+  color: #e6eef8;
+  box-sizing: border-box;
+  transition: border-color 160ms ease;
+}
+
+.form-group input::placeholder {
+  color: var(--muted, #98a0b3);
+}
+
+.form-group input:focus {
+  border-color: var(--accent, #7c5cff);
+  outline: none;
+}
+
+/* Submit button */
+.modal-content button[type="submit"] {
+  width: 100%;
+  margin-top: 1rem;
+  background: linear-gradient(90deg, var(--accent, #7c5cff), #5da3ff);
+  color: white;
+  border: none;
+  padding: 0.6rem 0.9rem;
+  border-radius: 10px;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(124,92,255,0.14);
+  transition: transform 160ms ease, box-shadow 160ms ease;
+}
+
+.modal-content button[type="submit"]:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 10px 35px rgba(124,92,255,0.2);
+}
+
+.modal-content button[type="submit"]:focus {
+  outline: 3px solid rgba(124,92,255,0.12);
+  outline-offset: 2px;
+}
+
+/* Error message */
+.error {
+  color: #ff6b6b;
+  margin-top: 1rem;
+  font-weight: 600;
+}
+
+/* Responsive para móviles */
+@media (max-width: 600px) {
+  .modal-content {
+    width: 95%;
+    padding: 1.5rem;
+  }
+}
